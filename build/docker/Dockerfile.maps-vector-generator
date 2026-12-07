@@ -32,14 +32,14 @@ RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} GOARM=${TARGETVARIANT#v} \
 
 # Client-side assets of the map viewer (MapLibre GL JS, fonts, sprites),
 # they are platform-independent so are fetched once on the build platform
-FROM --platform=$BUILDPLATFORM docker.io/library/node:22-bookworm AS assets
+FROM --platform=$BUILDPLATFORM docker.io/library/node:25-bookworm AS assets
 RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/*
 COPY toolbox/fetch-vector-assets.sh /usr/local/bin/fetch-vector-assets.sh
 RUN fetch-vector-assets.sh /assets
 
-FROM ghcr.io/onthegomap/planetiler:0.10.2
+FROM ghcr.io/onthegomap/planetiler:0.11.1
 # osmium merges OSM extracts of neighbouring regions
 RUN apt-get update \
     && apt-get install -y --no-install-recommends osmium-tool \
